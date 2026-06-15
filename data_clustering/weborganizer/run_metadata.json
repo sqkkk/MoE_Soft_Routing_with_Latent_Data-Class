@@ -1,0 +1,90 @@
+{
+  "dataset": "WebOrganizer/Corpus-200B",
+  "seed": 20260603,
+  "num_samples": 2649,
+  "num_shards": 3,
+  "shards": [
+    {
+      "stem": "CC_shard_00000000_processed",
+      "documents": "documents/CC_shard_00000000_processed.jsonl.zst",
+      "topics": "domains_topics/CC_shard_00000000_processed__choice.npy",
+      "formats": "domains_formats/CC_shard_00000000_processed__choice.npy",
+      "clusters_k24": "domains_clusters-k24/CC_shard_00000000_processed.npy",
+      "tokens": "tokens/CC_shard_00000000_processed.npy"
+    },
+    {
+      "stem": "CC_shard_00000001_processed",
+      "documents": "documents/CC_shard_00000001_processed.jsonl.zst",
+      "topics": "domains_topics/CC_shard_00000001_processed__choice.npy",
+      "formats": "domains_formats/CC_shard_00000001_processed__choice.npy",
+      "clusters_k24": "domains_clusters-k24/CC_shard_00000001_processed.npy",
+      "tokens": "tokens/CC_shard_00000001_processed.npy"
+    },
+    {
+      "stem": "CC_shard_00000004_processed",
+      "documents": "documents/CC_shard_00000004_processed.jsonl.zst",
+      "topics": "domains_topics/CC_shard_00000004_processed__choice.npy",
+      "formats": "domains_formats/CC_shard_00000004_processed__choice.npy",
+      "clusters_k24": "domains_clusters-k24/CC_shard_00000004_processed.npy",
+      "tokens": "tokens/CC_shard_00000004_processed.npy"
+    }
+  ],
+  "metrics": [
+    {
+      "k": 8,
+      "inertia": 3977.319091796875,
+      "official_topic_purity": 0.1664779161947905,
+      "official_topic_nmi": 0.19240215139462344,
+      "official_format_purity": 0.3352208380520951,
+      "official_format_nmi": 0.18217063096611413,
+      "official_k24_purity": 0.2574556436391091,
+      "official_k24_nmi": 0.24926477187921242
+    },
+    {
+      "k": 12,
+      "inertia": 3926.602294921875,
+      "official_topic_purity": 0.22234805587013967,
+      "official_topic_nmi": 0.22657603526860953,
+      "official_format_purity": 0.35824839562098904,
+      "official_format_nmi": 0.20605532867253026,
+      "official_k24_purity": 0.28388070970177426,
+      "official_k24_nmi": 0.27130088502466687
+    },
+    {
+      "k": 16,
+      "inertia": 3907.85009765625,
+      "official_topic_purity": 0.20611551528878821,
+      "official_topic_nmi": 0.20958669159662469,
+      "official_format_purity": 0.3465458663646659,
+      "official_format_nmi": 0.19369116307592288,
+      "official_k24_purity": 0.2853907134767837,
+      "official_k24_nmi": 0.2591630556259592
+    },
+    {
+      "k": 24,
+      "inertia": 3838.130859375,
+      "official_topic_purity": 0.2570781426953567,
+      "official_topic_nmi": 0.26024519118026634,
+      "official_format_purity": 0.3431483578708947,
+      "official_format_nmi": 0.20007860759944007,
+      "official_k24_purity": 0.3171007927519819,
+      "official_k24_nmi": 0.2903510608230606
+    },
+    {
+      "k": 32,
+      "inertia": 3782.423828125,
+      "official_topic_purity": 0.25330313325783316,
+      "official_topic_nmi": 0.25441591504204425,
+      "official_format_purity": 0.3737259343148358,
+      "official_format_nmi": 0.21496750754034905,
+      "official_k24_purity": 0.3405058512646282,
+      "official_k24_nmi": 0.29258248796114855
+    }
+  ],
+  "main_k": 24,
+  "outputs": {
+    "report": "C:\\Users\\shiqk\\Desktop\\qwen3\\c3\\moe\\data_clustering\\weborganizer\\cluster_report.md",
+    "assignments": "C:\\Users\\shiqk\\Desktop\\qwen3\\c3\\moe\\data_clustering\\weborganizer\\cluster_assignments.csv",
+    "samples": "C:\\Users\\shiqk\\Desktop\\qwen3\\c3\\moe\\data_clustering\\weborganizer\\clustered_samples.jsonl"
+  }
+}

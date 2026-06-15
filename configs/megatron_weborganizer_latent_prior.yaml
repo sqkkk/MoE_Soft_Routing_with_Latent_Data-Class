@@ -1,0 +1,34 @@
+# Megatron Core MoE latent-class prior routing config snippet.
+# WebOrganizer k24 posterior p(c|x) is injected as a soft additive router-logit prior.
+
+base_repo: external/Megatron-LM
+data:
+  dataset: WebOrganizer/Corpus-200B
+  router_splits: data_clustering/weborganizer_router/splits
+  prior_field: p_k24_top
+  num_latent_classes: 24
+  batch_adapter: data_clustering/weborganizer_router/router_model/megatron_latent_prior_adapter.py
+  recommended_prior_shape: [batch, 24]
+  text_field: text
+
+megatron_transformer_config:
+  num_moe_experts: 8
+  moe_router_topk: 2
+  moe_router_load_balancing_type: aux_loss
+  moe_aux_loss_coeff: 0.01
+  moe_router_latent_prior_num_classes: 24
+  moe_router_latent_prior_strength: 1.0
+  moe_router_latent_prior_persistence_alpha: 0.2
+  moe_router_latent_prior_modularity_coeff: 0.0
+
+megatron_cli_flags:
+  - --moe-router-latent-prior-num-classes 24
+  - --moe-router-latent-prior-strength 1.0
+  - --moe-router-latent-prior-persistence-alpha 0.2
+  - --moe-router-latent-prior-modularity-coeff 0.0
+
+notes:
+  - Keep moe_router_num_groups unset for the main soft-prior experiment.
+  - This is not hard class-to-expert pooling; all experts remain globally selectable.
+  - Compare against vanilla Top-K, random class prior, hard class/group routing, and no-persistence prior.
+  - Standard GPTModel.forward is wired; fine-grained schedule-plan execution still needs separate callable-state support before use with latent priors.

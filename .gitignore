@@ -1,0 +1,26 @@
+# Python/runtime caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local environments and vendored wheels
+.venv/
+venv/
+data_clustering_vendor/
+
+# Large WebOrganizer artifacts
+data_clustering/**/raw/
+data_clustering/**/*.jsonl
+data_clustering/**/*.npy
+data_clustering/**/*.npz
+data_clustering/**/*.jsonl.zst
+external/Megatron-LM/.git_moved_for_upload/
+
+# Generated reports/assets
+*.pdf
+*.png
+
+# Local editor/system files
+.DS_Store
+Thumbs.db
